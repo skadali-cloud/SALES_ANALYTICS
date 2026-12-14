@@ -10,7 +10,6 @@ sales_analytics:
       user: "SKADALI"
       password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
       # If your company uses SSO, delete the password line and use:
-      # authenticator: externalbrowser
       role: ACCOUNTADMIN
       warehouse: COMPUTE_WH
       database: SALES_ANALYTICS
