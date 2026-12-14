@@ -1,0 +1,18 @@
+# Local profile. dbt reads this file when you run dbt from this folder.
+# The password comes from an environment variable so it is never saved in a file.
+# Edit role and warehouse below to match your Snowflake account.
+sales_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "LAYFKFW-EX57102"
+      user: "SKADALI"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      # If your company uses SSO, delete the password line and use:
+      # authenticator: externalbrowser
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: SALES_ANALYTICS
+      schema: SALES
+      threads: 4

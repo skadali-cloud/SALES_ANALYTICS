@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_clean_orders
+    description: "Replaces SP_LOAD_CLEAN_ORDERS. Raw orders without cancelled orders, with order_amount."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: int_order_details
+    description: "Replaces SP_LOAD_ORDER_DETAILS. Orders joined to customer and product dimensions."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_region_summary
+    description: "Replaces SP_LOAD_REGION_SUMMARY. Quantity and amount by region and category."
+    columns:
+      - name: region
+        tests:
+          - not_null
