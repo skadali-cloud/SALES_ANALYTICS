@@ -1,15 +1,12 @@
-# Used only when this project is deployed inside Snowflake (dbt Projects on Snowflake).
-# Snowflake runs dbt under your logged-in session, so no password is needed.
-# Locally, dbt ignores this file and reads profiles.yml instead.
 sales_analytics:
   target: dev
   outputs:
     dev:
       type: snowflake
-      account: ""
-      user: ""
-      role: YOUR_ROLE
-      warehouse: YOUR_WAREHOUSE
+      account: "LAYFKFW-EX57102"
+      user: "SKADALI"
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
       database: SALES_ANALYTICS
       schema: SALES
       threads: 4
